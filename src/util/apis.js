@@ -3,13 +3,16 @@ import { QueryClient } from "@tanstack/react-query";
 export const queryClient = new QueryClient();
 
 export async function user({ userData, mode }) {
-  const response = await fetch(`http://localhost:3000/auth/${mode}`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(userData),
-  });
+  const response = await fetch(
+    `https://generate-image-backend-production.up.railway.app/auth/${mode}`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(userData),
+    }
+  );
 
   if (!response.ok) {
     const errorData = await response.json();
@@ -23,14 +26,17 @@ export async function user({ userData, mode }) {
   return await response.json();
 }
 export async function generateImage({ token, data }) {
-  const response = await fetch("http://localhost:3000/generate-image", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-    body: JSON.stringify(data),
-  });
+  const response = await fetch(
+    "https://generate-image-backend-production.up.railway.app/generate-image",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(data),
+    }
+  );
 
   if (!response.ok) {
     const errorData = await response.json();
